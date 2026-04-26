@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Фотосмайл — PWA MVP</title>
+  <meta name="theme-color" content="#FBBB1D" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">☺</div>
+        <div>
+          <strong>Фотосмайл</strong>
+          <small>заказы без очереди</small>
+        </div>
+      </div>
+      <button class="ghost" id="openManagerBtn">Менеджер</button>
+    </header>
+
+    <main id="clientApp">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Быстрая печать</p>
+          <h1>Загрузите документ — мы подготовим заказ</h1>
+          <p>Печать документов, фото на документы и оплата по СБП.</p>
+        </div>
+        <button class="primary" data-service="print">Печать документов</button>
+      </section>
+
+      <section class="services">
+        <button class="service-card" data-service="photo">
+          <span class="badge">За 15 мин</span>
+          <strong>Фото на документы</strong>
+          <small>Загрузить фото или прийти сфотографироваться</small>
+        </button>
+        <button class="service-card muted" disabled>
+          <strong>Фотопечать</strong>
+          <small>Скоро</small>
+        </button>
+        <button class="service-card muted" disabled>
+          <strong>Полиграфия</strong>
+          <small>Скоро</small>
+        </button>
+        <button class="service-card muted" disabled>
+          <strong>Сувениры</strong>
+          <small>Скоро</small>
+        </button>
+      </section>
+
+      <section class="panel">
+        <h2>Новый заказ</h2>
+
+        <form id="orderForm">
+          <label>
+            Телефон
+            <input id="phone" required placeholder="+7 999 123-45-67" />
+          </label>
+
+          <label>
+            Услуга
+            <select id="service">
+              <option value="print">Печать документов</option>
+              <option value="photo">Фото на документы</option>
+            </select>
+          </label>
+
+          <div id="printFields">
+            <label>
+              Файл PDF/DOCX/JPG/PNG
+              <input id="file" type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" />
+            </label>
+
+            <div class="grid">
+              <label>
+                Цветность
+                <select id="colorMode">
+                  <option value="bw">ЧБ — 20 ₽/стр.</option>
+                  <option value="color">Цвет — 60 ₽/стр.</option>
+                </select>
+              </label>
+
+              <label>
+                Страниц
+                <input id="pages" type="number" min="1" value="1" />
+              </label>
+
+              <label>
+                Копий
+                <input id="copies" type="number" min="1" value="1" />
+              </label>
+
+              <label class="check">
+                <input id="lamination" type="checkbox" />
+                Ламинация +100 ₽/лист
+              </label>
+            </div>
+          </div>
+
+          <div id="photoFields" hidden>
+            <label>
+              Сценарий
+              <select id="photoScenario">
+                <option value="upload">Загрузить свое фото</option>
+                <option value="visit">Приду сфотографироваться</option>
+              </select>
+            </label>
+
+            <label id="photoUploadWrap">
+              Фото JPG/PNG
+              <input id="photoFile" type="file" accept=".jpg,.jpeg,.png" />
+            </label>
+
+            <div class="grid">
+              <label>
+                Тип документа
+                <select id="docType">
+                  <option>Паспорт РФ</option>
+                  <option>Загранпаспорт</option>
+                  <option>Виза Шенген</option>
+                  <option>Другое</option>
+                </select>
+              </label>
+
+              <label>
+                Блоков
+                <select id="photoBlocks">
+                  <option value="1">1 блок — 500 ₽</option>
+                  <option value="2">2 блока — 750 ₽</option>
+                </select>
+              </label>
+
+              <label class="check">
+                <input id="retouch" type="checkbox" />
+                Детализированная ретушь +200 ₽
+              </label>
+            </div>
+          </div>
+
+          <label>
+            Филиал
+            <select id="branch">
+              <option value="Центр, ул. Ленина 1">Центр — ул. Ленина 1, 10:00–20:00</option>
+              <option value="Север, пр. Мира 10">Север — пр. Мира 10, 10:00–20:00</option>
+            </select>
+          </label>
+
+          <label>
+            Комментарий
+            <textarea id="comment" placeholder="Например: распечатать по 2 страницы на листе"></textarea>
+          </label>
+
+          <div class="notice" id="timeNotice" hidden></div>
+
+          <div class="total">
+            <span>Итого</span>
+            <strong id="totalPrice">20 ₽</strong>
+          </div>
+
+          <button class="primary wide" type="submit">Оформить заказ</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Мои заказы</h2>
+        <div id="myOrders" class="order-list"></div>
+      </section>
+    </main>
+
+    <main id="managerApp" hidden>
+      <div class="manager-head">
+        <button class="ghost" id="backClientBtn">← Клиент</button>
+        <h1>Панель менеджера</h1>
+        <select id="managerBranch">
+          <option value="all">Все точки</option>
+          <option value="Центр, ул. Ленина 1">Центр</option>
+          <option value="Север, пр. Мира 10">Север</option>
+        </select>
+      </div>
+
+      <div class="kanban" id="kanban"></div>
+    </main>
+  </div>
+
+  <template id="orderCardTpl">
+    <article class="order-card">
+      <div class="row">
+        <strong class="order-id"></strong>
+        <span class="status"></span>
+      </div>
+      <p class="meta"></p>
+      <p class="params"></p>
+      <p class="price"></p>
+      <div class="actions"></div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
